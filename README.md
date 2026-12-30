@@ -4,7 +4,16 @@
 
 **Tradução e dublagem por [@GuhClemente](https://youtube.com/@GuhClemente)**
 
-### [Baixar o patch](https://github.com/GuhClemente/Prince-of-Persia-2-SNES-PTBR/raw/main/pacotes/Prince2_SNES_PTBR.zip)
+## Baixar
+
+| O que é | Download | Tamanho |
+|---|---|---|
+| **Patch para emulador e MiSTer FPGA** | [Prince2_SNES_PTBR.zip](https://github.com/GuhClemente/Prince-of-Persia-2-SNES-PTBR/releases/latest/download/Prince2_SNES_PTBR.zip) | 6,4 MB |
+| Tutorial completo, com os scripts | [Tutorial_Prince2_SNES.zip](https://github.com/GuhClemente/Prince-of-Persia-2-SNES-PTBR/releases/latest/download/Tutorial_Prince2_SNES.zip) | 0,7 MB |
+| Tutorial em PDF | [Tutorial_Prince2_SNES.pdf](https://github.com/GuhClemente/Prince-of-Persia-2-SNES-PTBR/releases/latest/download/Tutorial_Prince2_SNES.pdf) | 0,5 MB |
+| Vídeo com as cenas em português | [Video_Prince2_SNES.mp4](https://github.com/GuhClemente/Prince-of-Persia-2-SNES-PTBR/releases/latest/download/Video_Prince2_SNES.mp4) | 9,5 MB |
+
+[Ver todas as versões](https://github.com/GuhClemente/Prince-of-Persia-2-SNES-PTBR/releases)
 
 > **O jogo não vem junto.** Você precisa da sua própria cópia, versão americana (USA), em inglês e sem modificação. O patch cria uma versão em português e não altera o seu original.
 
@@ -24,7 +33,7 @@ O logotipo do título e as telas de licença ficaram como no original.
 
 ## Como instalar
 
-1. Baixe o patch e extraia o zip numa pasta.
+1. Baixe o [patch](https://github.com/GuhClemente/Prince-of-Persia-2-SNES-PTBR/releases/latest/download/Prince2_SNES_PTBR.zip) e extraia o zip numa pasta.
 2. No Windows, arraste o seu jogo (`.sfc`, `.smc` ou `.zip`) para cima de `Montar.bat`.
 3. No Linux e no macOS, use `python3 dados/monta.py seu_jogo.sfc`.
 4. Copie a **pasta inteira** que foi criada para o emulador ou, no MiSTer FPGA, para `games/SNES`.
@@ -48,7 +57,7 @@ O tutorial é de nível avançado: acentos num jogo sem espaço para eles, image
 
 - [Ler o tutorial](tutorial/Tutorial.md)
 - [Baixar em PDF](tutorial/Tutorial.pdf)
-- [Baixar tutorial e scripts](tutorial.zip)
+- [Baixar tutorial e scripts](https://github.com/GuhClemente/Prince-of-Persia-2-SNES-PTBR/releases/latest/download/Tutorial_Prince2_SNES.zip)
 
 ## Outros jogos da série
 
