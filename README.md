@@ -46,7 +46,7 @@ Se aparecer que não é a versão certa do jogo, a sua cópia é diferente da us
 ## O que já foi testado
 
 - **No emulador:** todas as cenas, menus, começo das 13 fases, final e créditos.
-- **No MiSTer FPGA:** ainda não.
+- **No MiSTer FPGA:** as 5 cenas, as 20 falas, menu, começo da primeira fase e parte dos créditos.
 - **Falta:** jogar todas as fases até o fim.
 
 Encontrou um erro? [Conte aqui](https://github.com/GuhClemente/Prince-of-Persia-2-SNES-PTBR/issues), de preferência com uma foto da tela.
