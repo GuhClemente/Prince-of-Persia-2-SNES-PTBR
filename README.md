@@ -25,11 +25,11 @@
 ## O que foi feito
 
 - 20 falas em 5 cenas, com narrador, Príncipe, Princesa e o falso Príncipe
-- Menu, opções e senha
+- Telas de abertura, menu, opções e senha
 - Avisos durante o jogo e entre as fases
 - Final e créditos
 
-O logotipo do título e as telas de licença ficaram como no original.
+O logotipo do título ficou como no original.
 
 ## Como instalar
 
@@ -45,8 +45,8 @@ Se aparecer que não é a versão certa do jogo, a sua cópia é diferente da us
 
 ## O que já foi testado
 
-- **No emulador:** todas as cenas, menus, começo das 13 fases, final e créditos.
-- **No MiSTer FPGA:** as 5 cenas, as 20 falas, menu, começo da primeira fase e parte dos créditos.
+- **No emulador:** abertura, todas as cenas, menus, começo das 13 fases, final e créditos.
+- **No MiSTer FPGA:** abertura, as 5 cenas, as 20 falas, menu, começo da primeira fase e parte dos créditos.
 - **Falta:** jogar todas as fases até o fim.
 
 Encontrou um erro? [Conte aqui](https://github.com/GuhClemente/Prince-of-Persia-2-SNES-PTBR/issues), de preferência com uma foto da tela.

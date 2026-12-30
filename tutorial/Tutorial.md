@@ -18,6 +18,7 @@ Aqui os problemas são outros: um jogo sem espaço para acentos, imagens comprim
 | Letras com acento | não existem; são criadas |
 | Menu e opções | listas de desenhos, uma letra por vez |
 | Quadro PASSWORD | imagem comprimida, com 256 cores |
+| Telas de abertura | quatro imagens comprimidas, com 16 cores |
 | Avisos da fase | poucas letras soltas na linha de baixo |
 | Créditos | linhas de 32 letras, com outra fonte |
 
@@ -138,6 +139,14 @@ Na volta, não é preciso comprimir de novo. Uma rotina fica na entrada do desco
 
 > **Erro real:** entre as fases, o quadro aparecia embaralhado. O jogo buscava a mesma imagem por outro caminho, com um endereço diferente do que eu tinha anotado. A lição: teste a imagem em **todas** as telas em que ela aparece.
 
+### As telas de abertura
+
+Antes do menu passam quatro telas: "Licensed by", "Presents", "A game by" e "Code copyright". Cada uma é formada por desenhos de 8 por 8 e por um mapa, que diz qual desenho vai em cada lugar.
+
+Aqui o caminho foi outro. O jogo carrega a tela original normalmente e, logo depois, uma rotina nova manda os desenhos em português para uma área livre da memória de vídeo e troca só o pedaço do mapa que tem texto. O logotipo de cada empresa não é tocado.
+
+O `abertura.py` reaproveita as letras do próprio jogo e desenha as que faltam, como o "a" de "licenciado" e o "A" de "APRESENTA".
+
 ## 8. Menus feitos de letras soltas
 
 No menu, cada letra é uma peça com posição própria, de quatro bytes: altura, desenho, atributo e distância. A palavra termina em `7f`.
@@ -190,6 +199,7 @@ O segundo comando abre as fases pedidas, de 0 a 12, no original e na versão nov
 
 ### Lista de testes
 
+- As quatro telas de abertura, esperando e pulando com Start
 - As cinco cenas até o fim
 - Pular uma cena com Start, na hora em que o texto está sendo escrito
 - Menu, opções e som
@@ -200,7 +210,7 @@ O segundo comando abre as fases pedidas, de 0 a 12, no original e na versão nov
 
 ## 13. O que este trabalho não cobre
 
-- O logotipo do título e as telas de licença ficaram como no original.
+- O logotipo do título ficou como no original.
 - Há uma introdução guardada no cartucho que o jogo nunca mostra. Ela continua em inglês.
 - As fases foram abertas e comparadas, mas não jogadas até o fim.
 - As vozes: a dublagem está pronta no patch, mas não é explicada aqui.
@@ -213,6 +223,7 @@ O segundo comando abre as fases pedidas, de 0 a 12, no original e na versão nov
 | `ferramentas/textos.py` | lista os textos e os endereços |
 | `ferramentas/dis.py` | mostra o código do jogo e quem usa um endereço |
 | `ferramentas/extrai.py` | tira as letras e o quadro da sua cópia |
+| `ferramentas/abertura.py` | desenha as telas de abertura em português |
 | `ferramentas/vram.py` | desenha a memória de vídeo numa imagem |
 | `ferramentas/monta.py` | cria o jogo em português, só com textos |
 | `ferramentas/roda.py` | roda o jogo sozinho e tira fotos |

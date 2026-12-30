@@ -1,5 +1,5 @@
 # Monta a versao PT-BR do Prince of Persia 2 (SNES). uso: monta.py SAIDA.sfc   (parte de original/usa.sfc; aumenta de 2 para 4 MB; antes, rode extrai.py)
-import sys, os
+import sys, os, abertura
 B = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = bytearray(open(B + '/original/usa.sfc', 'rb').read()); assert len(D) == 0x200000; D += b'\xff' * 0x200000
 f2 = lambda b, a: (b & 0x7f) * 0x8000 + (a & 0x7fff)
 class Asm:
@@ -149,6 +149,13 @@ def gancho(nome, blocos):
     a.L(nome); a(0x22, 0x9b, 0xc0, 0x80, 0x08, 0xc2, 0x30, 0xda); [manda(*b) for b in blocos]; a(0xfa, 0x28, 0x6b)
 gancho('menu', [('d_menu', 0x7260, len(MENU_D))]); gancho('cred', [('d_cred', 0x1800, len(CRED_D))])
 RB = [(f'd_r{t:x}{h}', t * 16 + 256 * h, 64) for t in RODA for h in (0, 1)]; gancho('roda', RB)
+AB = abertura.dados(B)          # telas antes do menu: depois do mapa original, manda os desenhos e os pedacos de mapa novos
+a.L('abre'); a(0x22, 0x9b, 0xc0, 0x80, 0x08, 0xc2, 0x30, 0xda)
+for q, (t_, m_) in enumerate(AB):
+    a(0xa5, 0x3c, 0xc9, q, 0, 0xf0, 3, 0x4c, 'ab_n%d' % q); manda('ab_t%d' % q, 0x2400, len(t_))
+    for k, (e_, z_) in enumerate(m_): manda('ab_m%d_%d' % (q, k), e_, len(z_))
+    a.L('ab_n%d' % q)
+a(0xfa, 0x28, 0x6b)
 a.L('img')                        # imagem 0 (PASSWORD) vira SENHA; as outras seguem pelo descompactador do jogo
 a(0x08, 0xc2, 0x30, 0xa5, 0x10, 0xc9, 0x10, 0x81, 0xd0, '>i4', 0xa5, 0x11, 0xc9, 0x81, 0xa7, 0xf0, '>i1', 0x80, '>i9')
 a.L('i4'); a(0xc9, 0x00, 0x80, 0xd0, '>i9', 0xa5, 0x11, 0xc9, 0x80, 0xa7, 0xd0, '>i9')
@@ -163,6 +170,9 @@ def escreve(txt, pos):
 a.L('aperte'); escreve('APERTE START', 0x32a); a(0x6b)
 a.L('tempo'); a(0xad, 0x98, 0x0b, 0x29, 0xff, 0, 0xc9, 1, 0, 0xf0, '>um'); escreve('FALTAM ', 0x329); a(0x80, '>dois'); a.L('um'); escreve(' FALTA ', 0x329); a.L('dois')
 a(0xad, 0x98, 0x0b, 0x4a, 0x4a, 0x4a, 0x4a, 0x29, 0x0f, 0, 0x18, 0x69, 0xf5, 0x03, 0x8d, 0x18, 0x21, 0xad, 0x98, 0x0b, 0x29, 0x0f, 0, 0x18, 0x69, 0xf5, 0x03, 0x8d, 0x18, 0x21); escreve(' MIN', 0x332); a(0x6b)
+for q, (t_, m_) in enumerate(AB):
+    a.L('ab_t%d' % q); a(*t_)
+    for k, (e_, z_) in enumerate(m_): a.L('ab_m%d_%d' % (q, k)); a(*z_)
 a.L('d_menu'); a(*MENU_D); a.L('d_cred'); a(*CRED_D)
 for t in RODA:
     for h in (0, 1): a.L(f'd_r{t:x}{h}'); a(*(RODA[t][2 * h] + RODA[t][2 * h + 1]))
@@ -172,6 +182,7 @@ def par(c): b, m = LETRAS[c]; return (ord(b) - 32).to_bytes(2, 'little') + (0x80
 T4 = b''.join(par(c) for c in LETRAS); a(*T4[:2]); a.L('tab2'); a(*T4[2:]); a.L('novos'); a(*NOVOS)
 c = a.fim(); R = a.r; P = f2(NB, 0x8000); D[P:P + len(c)] = c; longe = lambda n: R[n].to_bytes(2, 'little') + bytes([BANCO])
 troca(0x31, 0xce0f, bytes.fromhex('302b38e920c22029ff008527'), b'\x22' + longe('trata') + b'\xb0\x27' + b'\xea' * 6)
+troca(0x31, 0x9c8f, b'\x22\x9b\xc0\x80', b'\x22' + longe('abre'))
 troca(0x31, 0x8be0, b'\x22\x9b\xc0\x80', b'\x22' + longe('fonte'))
 troca(0x00, 0x85ca, b'\xa9\xc0\x04\x85\x41\xa2\x40\x01\xa9\x60\x0a', b'\xa9\x80\x04\x85\x41\xa2\xc0\x01\xa9\x40\x0a')      # manda 7 linhas para a tela em vez de 5 (acentos e cedilha)
 troca(0x31, 0x8dc9, b'\x22\x9b\xc0\x80', b'\x22' + longe('menu')); troca(0x31, 0x87e3, b'\x22\x9b\xc0\x80', b'\x22' + longe('cred')); troca(0x31, 0x9295, b'\x22\x9b\xc0\x80', b'\x22' + longe('roda'))
