@@ -19,6 +19,20 @@
 
 > **O jogo não vem junto.** Você precisa da sua própria cópia, versão americana (USA), em inglês e sem modificação. O patch cria uma versão em português e não altera o seu original.
 
+## Qual versão do jogo usar
+
+| | |
+|---|---|
+| **Console** | Super Nintendo (SNES) |
+| **Versão** | **Americana (USA)**, em inglês. A europeia e a japonesa (Super Famicom) não servem |
+| **Formato** | `.sfc`, `.smc` ou `.zip`; a ROM tem 2.097.152 bytes |
+| **MD5** | `8eb86c3a88c4faa2cb17e53854f665e2` |
+| **SHA-1** | `5a56447af32aaeaa919d2bd22394a515dfcfa6de` |
+
+Você não precisa conferir na mão: o `Montar.bat` confere a ROM antes de começar e avisa se for outra versão.
+
+Os códigos são da ROM em `.sfc`. Um `.smc` com 512 bytes a mais no começo tem outro código, mas também funciona: o programa ignora essa parte.
+
 | ![](imagens/tela1.png) | ![](imagens/tela2.png) | ![](imagens/tela3.png) |
 |---|---|---|
 
