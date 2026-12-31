@@ -70,6 +70,7 @@ O tutorial é de nível avançado: acentos num jogo sem espaço para eles, image
 
 - Tradução e dublagem: [@GuhClemente](https://youtube.com/@GuhClemente)
 - As vozes em português foram feitas com inteligência artificial.
+- **Esquecemos de alguém?** Se você ajudou e seu nome não está aqui, fale com a gente no [Discord](https://discord.gg/rUDHaXDTPD) ou [por aqui](https://github.com/GuhClemente/Prince-of-Persia-2-SNES-PTBR/issues), que colocamos o seu crédito.
 - Projeto de fã, grátis e sem fins comerciais. *Prince of Persia 2*, suas imagens, músicas e marcas pertencem aos seus respectivos donos, que não têm ligação com este trabalho.
 
 Do mesmo autor: [Karamelo Emulador](https://karamelo-emu.com), grátis.
